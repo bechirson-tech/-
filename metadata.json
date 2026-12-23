@@ -1,0 +1,6 @@
+{
+  "name": "ضحكني DZ",
+  "description": "منصة تواصل اجتماعي جزائرية ساخرة لمشاركة المواقف الواقعية المضحكة والتفاعل والدردشة وترتيب أفضل 5 منشورات مع مساعد ذكي لتوليد الأفكار والصور.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

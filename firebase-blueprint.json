@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII profile information visible across posts and leaderboards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "bio": { "type": "string", "maxLength": 280 },
+        "wilaya": { "type": "string", "maxLength": 60 },
+        "followersCount": { "type": "number" },
+        "postsCount": { "type": "number" },
+        "totalLikes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "followersCount", "postsCount", "totalLikes", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account metadata, email, and preferences restricted strictly to the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "isPrivate": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "showInteractionBar": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "isPrivate", "notificationsEnabled", "showInteractionBar", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A funny real-life story or situation shared on Dahakni DZ.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 200000 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1800 },
+        "category": { "type": "string", "enum": ["comedy", "sports", "drama", "useful"] },
+        "wilaya": { "type": "string", "maxLength": 60 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "none"] },
+        "mediaUrl": { "type": "string", "maxLength": 350000 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "reactionsCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorHandle", "title", "body", "category", "mediaType", "visibility", "reactionsCount", "dislikesCount", "commentsCount", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Rich comment supporting text, emoji, GIF, image, video, or voice note.",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 200000 },
+        "type": { "type": "string", "enum": ["text", "gif", "image", "video", "voice"] },
+        "text": { "type": "string", "maxLength": 800 },
+        "mediaUrl": { "type": "string", "maxLength": 260000 },
+        "gifId": { "type": "string", "maxLength": 64 },
+        "voiceDuration": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commentId", "postId", "authorId", "authorName", "type", "visibility", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Reference to a bookmarked post in the user's private saved library.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "savedAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Tracks which creators a user follows.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "userId", "createdAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "User's emoji reaction to a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "emoji": { "type": "string", "enum": ["laugh", "love", "wow", "applause", "rofl"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "emoji", "updatedAt"]
+    },
+    "Dislike": {
+      "title": "Dislike",
+      "description": "User's dislike record with optional reason.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abusive content report filed by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "postId", "reporterId", "reason", "createdAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Private chat contact entry with editable display name.",
+      "type": "object",
+      "properties": {
+        "contactId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "originalName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "statusText": { "type": "string", "maxLength": 120 },
+        "lastMessage": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactId", "userId", "displayName", "originalName", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message within a user's contact thread.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["me", "them"] },
+        "type": { "type": "string", "enum": ["text", "image", "voice"] },
+        "text": { "type": "string", "maxLength": 1000 },
+        "mediaUrl": { "type": "string", "maxLength": 260000 },
+        "voiceDuration": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "contactId", "userId", "sender", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public profile directory for creators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private user preferences and email."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public funny stories and situations."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Rich comments attached to a post."
+    },
+    "/users/{userId}/savedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "User's private bookmarked posts."
+    },
+    "/users/{userId}/follows/{creatorId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "User's followed creators list."
+    },
+    "/users/{userId}/reactions/{postId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "User's active reaction per post."
+    },
+    "/users/{userId}/dislikes/{postId}": {
+      "schema": { "$ref": "#/entities/Dislike" },
+      "description": "User's dislike and reason per post."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Abusive content reports."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "User's private chat contacts with renameable nicknames."
+    },
+    "/users/{userId}/contacts/{contactId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages in a user's private chat thread."
+    }
+  }
+}

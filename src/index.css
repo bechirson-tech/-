@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dz-green: #006B38;
+  --color-dz-green-deep: #004F29;
+  --color-dz-green-soft: #E8F3EC;
+  --color-dz-red: #CF1435;
+  --color-dz-red-soft: #FCEBEF;
+  --color-dz-canvas: #F6F7F5;
+  --color-dz-surface: #FFFFFF;
+  --color-dz-muted: #5A655F;
+  --color-dz-ink: #131B16;
+  --color-dz-line: #E3E7E4;
+  --font-display: "Lalezar", "Cairo", system-ui, sans-serif;
+  --font-heading: "Cairo", system-ui, sans-serif;
+  --font-sans: "Tajawal", "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-dz-canvas);
+    color: var(--color-dz-ink);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-dz-green);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.25rem);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes splashPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-4deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes splashFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeOutOverlay {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reactionBounce {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gifPulse {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+@keyframes callRing {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(1.22);
+  }
+}
+
+.animate-splash-pop {
+  animation: splashPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-splash-float {
+  animation: splashFloat 2.4s ease-in-out infinite;
+}
+
+.animate-splash-exit {
+  animation: fadeOutOverlay 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reaction-bounce {
+  animation: reactionBounce 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-gif-pulse {
+  animation: gifPulse 1.4s ease-in-out infinite;
+}
+
+.animate-call-ring {
+  animation: callRing 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-pop,
+  .animate-splash-float,
+  .animate-splash-exit,
+  .animate-sheet-up,
+  .animate-reaction-bounce,
+  .animate-gif-pulse,
+  .animate-call-ring {
+    animation: none !important;
+  }
+}
